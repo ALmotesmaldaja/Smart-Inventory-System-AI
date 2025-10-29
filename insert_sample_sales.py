@@ -3,7 +3,7 @@ import os
 from database.db_connection import create_connection
 
 def insert_sales_from_file(file_path):
-    # 🧩 Check file existence
+    # 🧩 Check if the file exists
     if not os.path.exists(file_path):
         print(f"❌ Error: File '{file_path}' not found.")
         return
@@ -33,19 +33,43 @@ def insert_sales_from_file(file_path):
     connection = create_connection()
     cursor = connection.cursor()
 
-    query = "INSERT INTO sales (product_id, quantity_sold, sale_date) VALUES (%s, %s, %s)"
+    inserted_count = 0
+    skipped_count = 0
 
-    try:
-        cursor.executemany(query, sales_data.values.tolist())
-        connection.commit()
-        print(f"✅ Successfully inserted {len(sales_data)} sales records from '{file_path}'!")
-    except Exception as e:
-        print(f"❌ Error inserting data: {e}")
-        connection.rollback()
-    finally:
-        cursor.close()
-        connection.close()
+    for _, row in sales_data.iterrows():
+        product_id = int(row['product_id'])
+        quantity_sold = int(row['quantity_sold'])
+        sale_date = str(row['sale_date'])
+
+        # 🔍 Check if this record already exists
+        cursor.execute(
+            "SELECT COUNT(*) FROM sales WHERE product_id = %s AND sale_date = %s",
+            (product_id, sale_date)
+        )
+        exists = cursor.fetchone()[0]
+
+        if exists:
+            skipped_count += 1
+            continue  # Skip duplicates
+
+        # 🧩 Insert new record
+        try:
+            cursor.execute(
+                "INSERT INTO sales (product_id, quantity_sold, sale_date) VALUES (%s, %s, %s)",
+                (product_id, quantity_sold, sale_date)
+            )
+            inserted_count += 1
+        except Exception as e:
+            print(f"⚠️ Skipping record due to error: {e}")
+
+    # 🧩 Commit changes
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    print(f"✅ Inserted {inserted_count} new sales record(s).")
+    print(f"🔁 Skipped {skipped_count} duplicate record(s).")
 
 if __name__ == "__main__":
-    # 🧩 You can change this to your desired file name
+    # 🧩 You can replace this filename if needed
     insert_sales_from_file("sales_data.csv")
