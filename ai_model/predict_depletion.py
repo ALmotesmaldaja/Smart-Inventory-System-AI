@@ -13,7 +13,8 @@ def predict_depletion_days():
     sales_query = """
         SELECT s.product_id, p.name, s.sale_date, s.quantity_sold, p.quantity AS current_stock
         FROM sales s
-        JOIN products p ON s.product_id = p.id
+        JOIN products p ON s.product_id = p.product_id
+
         ORDER BY s.product_id, s.sale_date;
     """
     sales_data = pd.read_sql(sales_query, connection)
