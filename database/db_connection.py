@@ -5,7 +5,7 @@ def create_connection():
         connection = mysql.connector.connect(
             host="localhost",
             user="root",
-            password="root1234",  # غيّرها لكلمة المرور اللي استخدمتها
+            password="Root@1234",  # غيّرها لكلمة المرور اللي استخدمتها
             database="smart_inventory"
         )
         if connection.is_connected():
