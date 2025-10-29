@@ -2,7 +2,7 @@
 
 ### 🎓 Graduation Project – University of Jordan  
 **Department:** Computer Engineering  
-**Supervisors:** Eng. Mohammad Abdel-Majed  
+**Supervisors:** DR. Fahed Jubair 
 **Team Members:**  
 - Riyad Sa'ed Abdullah  
 - Almotasem Billah AlDaajeh  
