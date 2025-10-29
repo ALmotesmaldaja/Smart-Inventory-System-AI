@@ -1,0 +1,5 @@
+product_id,name,category,quantity,price,expiry_date
+1,Milk,Dairy,50,1.20,2025-12-20
+2,Bread,Bakery,80,0.50,2025-11-10
+3,Apples,Fruits,100,0.75,2025-11-30
+4,Eggs,Poultry,200,2.00,2025-12-15
