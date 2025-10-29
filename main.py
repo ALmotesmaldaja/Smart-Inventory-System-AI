@@ -2,7 +2,7 @@
 # Developed by: Riyad, Almotasem, and Mahmoud
 # University of Jordan - Computer Engineering Department
 
-from dashboard.app import run_dashboard
+from Dashboard.app import run_dashboard
 
 def main():
     print("🧠 Smart Inventory System is starting...")
