@@ -3,6 +3,7 @@
 # University of Jordan - Computer Engineering Department
 
 from Dashboard.app import run_dashboard
+from ai_model.predict_stock import predict_sales_trend
 
 def main():
     print("🧠 Smart Inventory System is starting...")
