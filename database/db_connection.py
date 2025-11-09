@@ -1,17 +1,16 @@
-from sqlalchemy import create_engine
-import urllib.parse
+import mysql.connector
 
 def create_connection():
     try:
-        # 🔹 ترميز كلمة المرور لتفادي مشاكل الرموز مثل @
-        password = urllib.parse.quote_plus("Root@2025")
-
-        # 🔹 إنشاء الاتصال باستخدام SQLAlchemy
-        engine = create_engine(f"mysql+mysqlconnector://root:{password}@localhost/smart_inventory")
-
-        print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
-        return engine
-
-    except Exception as e:
-        print(f"❌ Error while connecting to MySQL: {e}")
+        connection = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="Root@2025",   # <-- كلمة السر الخاصة فيك
+            database="smart_inventory"
+        )
+        if connection.is_connected():
+            print("✅ Connected to MySQL Database successfully!")
+            return connection
+    except mysql.connector.Error as err:
+        print(f"❌ Error while connecting to MySQL: {err}")
         return None
