@@ -1,17 +1,13 @@
-import mysql.connector
+
+from sqlalchemy import create_engine
 
 def create_connection():
     try:
-        connection = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Root@1234",  # غيّرها لكلمة المرور اللي استخدمتها
-            database="smart_inventory"
-        )
-        if connection.is_connected():
-            print("✅ Connected to MySQL Database successfully!")
-        return connection
-    except mysql.connector.Error as e:
-        print("❌ Error while connecting to MySQL:", e)
+        # إنشاء اتصال باستخدام SQLAlchemy بدل mysql.connector
+        engine = create_engine("mysql+mysqlconnector://root:Root@1234@localhost/smart_inventory")
+        print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
+        return engine
+    except Exception as e:
+        print(f"❌ Error while connecting to MySQL: {e}")
         return None
 
