@@ -5,7 +5,7 @@ from sqlalchemy import create_engine, text
 def create_connection():
     try:
         # ✅ SQLAlchemy connection string
-        engine = create_engine("mysql+mysqlconnector://root:Root@2025@localhost/smart_inventory")
+        engine = create_engine("mysql+mysqlconnector://root:Root%402025@localhost/smart_inventory")
         print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
 
         # 🔹 Test query to verify connection
