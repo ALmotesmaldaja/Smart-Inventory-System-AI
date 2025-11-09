@@ -1,11 +1,12 @@
 
 
 from sqlalchemy import create_engine, text
-
+import urllib.parse
 def create_connection():
     try:
         # ✅ SQLAlchemy connection string
-        engine = create_engine("mysql+mysqlconnector://root:Root%402025@localhost/smart_inventory")
+       password = urllib.parse.quote_plus("Root@2025")  # ترميز الباسوورد الآمن
+engine = create_engine(f"mysql+mysqlconnector://root:{password}@localhost/smart_inventory")
         print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
 
         # 🔹 Test query to verify connection
