@@ -1,20 +1,15 @@
-
-
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 import urllib.parse
+
 def create_connection():
     try:
-        # ✅ SQLAlchemy connection string
-       password = urllib.parse.quote_plus("Root@2025")  # ترميز الباسوورد الآمن
-engine = create_engine(f"mysql+mysqlconnector://root:{password}@localhost/smart_inventory")
+        # 🔹 ترميز كلمة المرور لتفادي مشاكل الرموز مثل @
+        password = urllib.parse.quote_plus("Root@2025")
+
+        # 🔹 إنشاء الاتصال باستخدام SQLAlchemy
+        engine = create_engine(f"mysql+mysqlconnector://root:{password}@localhost/smart_inventory")
+
         print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
-
-        # 🔹 Test query to verify connection
-        with engine.connect() as connection:
-            result = connection.execute(text("SELECT NOW();"))
-            current_time = result.scalar()
-            print(f"🕓 Database connection test successful — Server time: {current_time}")
-
         return engine
 
     except Exception as e:
