@@ -15,7 +15,7 @@ def predict_depletion_days():
         JOIN products p ON s.product_id = p.product_id
         ORDER BY s.product_id, s.sale_date;
     """
-    sales_data = pd.read_sql(sales_query, connection)
+    sales_data = pd.read_sql(sales_query, con=connection)
     predictions = []
 
     for product_id, group in sales_data.groupby('product_id'):
