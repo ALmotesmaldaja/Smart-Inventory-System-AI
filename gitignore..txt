@@ -1,0 +1,2 @@
+# Ignore Power BI dashboard files
+*.pbix
