@@ -65,11 +65,12 @@ def predict_depletion_days():
 
     except Exception as e:
         print(f"❌ Error while connecting to MySQL: {e}")
-
-    finally:
-        if 'connection' in locals():
+finally:
+    try:
+        if connection is not None:
             connection.dispose()
             print("🔒 Database connection closed.")
+    except:
+        pass
 
-if __name__ == "__main__":
-    predict_depletion_days()
+    
