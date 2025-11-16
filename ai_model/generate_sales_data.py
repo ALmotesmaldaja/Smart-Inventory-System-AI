@@ -8,7 +8,7 @@ DB_PASS = "Root@2025"
 DB_NAME = "smart_inventory"
 DB_HOST = "localhost"
 
-# المنتجات اللي بدنا نولّد لها بيانات
+# Products configuration: min/max daily sales range
 PRODUCTS = {
     1: {"name": "Milk", "min": 3, "max": 10},
     2: {"name": "Bread", "min": 5, "max": 15},
@@ -18,24 +18,39 @@ PRODUCTS = {
     6: {"name": "Chips", "min": 2, "max": 9},
 }
 
-DAYS = 90  # عدد الأيام التي سيتم توليد بيانات لها
+DAYS = 90  # Number of days to generate data for
 # ----------------------------------------------------
 
 def create_connection():
-    return mysql.connector.connect(
-        host=DB_HOST,
-        user=DB_USER,
-        password=DB_PASS,
-        database=DB_NAME
-    )
+    """Create MySQL database connection."""
+    try:
+        conn = mysql.connector.connect(
+            host=DB_HOST,
+            user=DB_USER,
+            password=DB_PASS,
+            database=DB_NAME
+        )
+        print("✅ Connected to MySQL successfully!")
+        return conn
+    except Exception as e:
+        print(f"❌ Failed to connect to database: {e}")
+        return None
 
 def generate_data():
+    """Generate synthetic sales data for AI training."""
     conn = create_connection()
+    if conn is None:
+        return
+
     cursor = conn.cursor()
 
-    start_date = datetime.date(2025, 1, 1)  # بداية الفترة
+    # OPTIONAL: clean old sales data
+    cursor.execute("DELETE FROM sales")
+    conn.commit()
 
-    print("🟦 Generating synthetic sales data...\n")
+    start_date = datetime.date(2025, 1, 1)
+
+    print("\n🟦 Generating synthetic sales data...\n")
 
     for product_id, info in PRODUCTS.items():
         print(f"➡ Generating for product: {info['name']}")
@@ -54,7 +69,7 @@ def generate_data():
     conn.commit()
     conn.close()
 
-    print("\n🎉 Successfully generated 60-day sales dataset!")
+    print("\n🎉 Successfully generated 90-day sales dataset!")
     print("📌 You can now run AI prediction again.")
 
 if __name__ == "__main__":
