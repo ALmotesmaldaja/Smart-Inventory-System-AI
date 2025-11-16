@@ -6,21 +6,21 @@ import os
 import subprocess
 from dashboard.app import run_dashboard
 from ai_model.predict_stock import predict_sales_trend
-from ai_model.predict_depletion import predict_depletion_days  # ✅ إضافة وحدة التنبؤ
+from ai_model.predict_depletion import predict_depletion_days  # AI module
 
 def main():
     print("🧠 Smart Inventory System is initializing...")
     print("Connecting to database...")
     print("Loading data...")
 
-    # تشغيل النظام الأساسي
+    # تشغيل الداشبورد
     run_dashboard()
 
-    # 🧠 تشغيل وحدة الذكاء الاصطناعي للتنبؤ
+    # تشغيل التنبؤات AI
     print("\n🔍 Running AI Prediction Module...")
     predict_depletion_days()
 
-    # 📊 فتح Power BI بعد اكتمال التنبؤ
+    # تشغيل Power BI بعد انتهاء التنبؤات
     try:
         power_bi_path = r"C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe"
         report_path = r"C:\Users\admin\Smart-Inventory-System-AI\dashboard\SmartInventoryDashboard.pbix"
@@ -30,8 +30,10 @@ def main():
             print("📊 Power BI Dashboard is launching...")
         else:
             print("⚠️ Power BI or report file not found. Please check paths.")
+
     except Exception as e:
         print(f"❌ Error launching Power BI: {e}")
+
 
 if __name__ == "__main__":
     main()
