@@ -1,4 +1,10 @@
 import streamlit as st
+from utils.auth import auto_logout
+
+auto_logout(max_minutes=10)
+
+if "logged_in" not in st.session_state:
+    st.switch_page("Login.py")
 
 st.title("⚙ Settings")
 
@@ -11,4 +17,3 @@ st.write(f"Username: {st.session_state.username}")
 st.write(f"Role: {st.session_state.role}")
 
 st.success("Settings module ready for extension.")
-
