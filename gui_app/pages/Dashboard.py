@@ -1,10 +1,15 @@
 import streamlit as st
+from utils.auth import auto_logout
 import pandas as pd
 from utils.db import get_connection
 
+auto_logout(max_minutes=10)
+
+if "logged_in" not in st.session_state:
+    st.switch_page("Login.py")
+
 st.title("📊 Dashboard")
 
-# حماية حسب الدور
 if st.session_state.role not in ["admin", "manager"]:
     st.error("Access denied.")
     st.stop()
