@@ -22,7 +22,8 @@ product = st.selectbox("Select Product:", products["name"])
 qty = st.number_input("Quantity Sold:", min_value=1)
 
 if st.button("Add Sale"):
-    product_id = int(products[products["name"] == product]["id"].iloc[0])
+    product_id = int(products[products["name"] == product]["product_id"].iloc[0])
+
     cursor = conn.cursor()
     cursor.execute(
         "INSERT INTO sales (product_id, quantity_sold) VALUES (%s, %s)",
