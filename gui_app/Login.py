@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.auth import verify_user
+from utils.db import get_connection
 
 st.set_page_config(page_title="Login", page_icon="🔐", layout="centered")
 
@@ -18,8 +19,19 @@ if st.button("Login"):
         st.session_state.logged_in = True
         st.session_state.username = user["username"]
         st.session_state.role = user["role"]
+
+        # 🔥 تسجيل الدخول في سجل login_logs
+        conn = get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "INSERT INTO login_logs (username, role) VALUES (%s, %s)",
+            (user["username"], user["role"])
+        )
+        conn.commit()
+        conn.close()
+
         st.success("Login successful!")
         st.switch_page("Home.py")
+
     else:
         st.error("Invalid username or password")
-
