@@ -1,17 +1,15 @@
-from sqlalchemy import create_engine
-
-def create_connection():
+def get_sqlalchemy_engine():
+    """Return a SQLAlchemy engine instance for use in AI model evaluation."""
     username = "root"
-    password = "Root@1234"   # ← عدلها حسب كلمة مرورك
+    password = "Root@1234"   # ← عدلها فقط إذا غيرت الباسوورد
     database = "smart_inventory"
 
     try:
         engine = create_engine(
             f"mysql+mysqlconnector://{username}:{password}@localhost/{database}"
         )
-        print("✅ Connected to MySQL Database successfully via SQLAlchemy!")
         return engine
 
     except Exception as e:
-        print(f"❌ Error while connecting to MySQL: {e}")
+        print(f"❌ Error creating SQLAlchemy engine: {e}")
         return None
