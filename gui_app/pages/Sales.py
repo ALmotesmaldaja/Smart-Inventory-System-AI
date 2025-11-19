@@ -1,10 +1,15 @@
 import streamlit as st
+from utils.auth import auto_logout
 import pandas as pd
 from utils.db import get_connection
 
+auto_logout(max_minutes=10)
+
+if "logged_in" not in st.session_state:
+    st.switch_page("Login.py")
+
 st.title("🧾 Sales Entry")
 
-# جميع الأدوار مسموح إلا viewer
 if st.session_state.role == "viewer":
     st.error("Access denied.")
     st.stop()
@@ -26,4 +31,3 @@ if st.button("Add Sale"):
     st.success("Sale added successfully!")
 
 conn.close()
-
