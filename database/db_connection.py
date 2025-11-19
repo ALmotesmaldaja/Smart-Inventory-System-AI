@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 
 def create_connection():
     username = "root"
-    password = "Root@2025"   # ← عدلها حسب كلمة مرورك
+    password = "Root@1234"   # ← عدلها حسب كلمة مرورك
     database = "smart_inventory"
 
     try:
