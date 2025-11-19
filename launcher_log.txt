@@ -1,0 +1,6 @@
+------------------------------- 
+Starting launcher at Thu 11/20/2025  0:54:34.40 
+Backend started. 
+--------------------------------------- 
+START: Thu 11/20/2025  1:02:29.42 
+Backend running on port ] 

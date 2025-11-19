@@ -10,76 +10,85 @@
 
 ---
 
-## 📘 Project Overview
-Inventory mismanagement in supermarkets leads to frequent stock shortages or overstocking, resulting in financial losses and reduced customer satisfaction.  
-This project proposes a **Smart Inventory System powered by Artificial Intelligence (AI)** to automate stock tracking, analyze demand patterns, and enhance operational efficiency through real-time data analytics.
+A full intelligent inventory management system built using:
+
+- **Python (Streamlit GUI)**
+- **AI Forecasting Model**
+- **MySQL Database**
+- **Electron Desktop App**
+- **Power BI Integration**
+- **Auto Logout + User Roles + Login Logs**
 
 ---
 
-## 🎯 Objectives
-- **Automate Inventory Management:** Reduce manual work, human errors, and time spent on stock counting.  
-- **Enable Data-Driven Decisions:** Provide real-time insights for better pricing, promotions, and product management.  
-- **Support Sustainability:** Minimize waste and manage near-expiry items through AI-based predictions.
+## 📁 Project Structure
+
+Smart-Inventory-System-AI/
+│
+├── ai_model/ # AI forecasting engine (MovingAverage, LinearRegression etc.)
+├── dashboard/ # Power BI files, analytics
+├── data/ # Sample data (non-sensitive)
+├── database/ # EMPTY (schema only)
+│ └── database_schema.sql
+├── gui_app/ # Streamlit GUI
+├── electron_app/ # Desktop application using Electron
+├── requirements.txt # Python dependencies
+├── main.py # Launcher for the Streamlit app
+└── README.md
 
 ---
 
-## ⚙️ System Architecture
-1. **Data Collection:** From supermarket sales or simulated dataset.  
-2. **Data Processing:** Using Python and SQL to clean and prepare the data.  
-3. **AI Model:** Demand prediction using machine learning algorithms (e.g., Linear Regression).  
-4. **Dashboard:** Real-time visualization using Power BI.  
-5. **Database:** MySQL / Excel.  
-6. **Cloud Hosting:** AWS for scalability.  
+## 🛠 Installation Guide (Windows)
+
+### 1️⃣ Install Python 3.10  
+https://www.python.org/downloads/
+
+### 2️⃣ Install Node.js  
+https://nodejs.org/
+
+### 3️⃣ Create Virtual Environment
+python -m venv venv310
+venv310\Scripts\activate
+pip install -r requirements.txt
+
+### 4️⃣ Setup MySQL Database
+Import the schema:
+database/database_schema.sql
+Run in MySQL Workbench or command line:
+SOURCE database_schema.sql;
+
+### 5️⃣ Run Streamlit App
+streamlit run gui_app/Login.py
+
+### 6️⃣ Run Desktop Version
+cd electron_app
+npm install
+npm start
 
 ---
 
-## 🧰 Tools & Technologies
-| Category | Tools |
-|-----------|--------|
-| **Programming Languages** | Python, SQL |
-| **IDE / Development Tools** | Jupyter Notebook, VS Code |
-| **Dashboard / Visualization** | Power BI |
-| **Database** | MySQL / Excel |
-| **Cloud Services** | AWS |
-| **Simulator** | ns-3 (Network Simulator) |
+## 🔐 User Management  
+- Admin can create/edit/delete users  
+- Reset passwords (auto-generated strong passwords)  
+- Login logs stored in MySQL  
+- Auto Logout after inactivity  
 
 ---
 
-## 🗓️ Development Plan (1 Month)
-| Week | Tasks |
-|------|--------|
-| **Week 1** | Define requirements, design database, and prepare dataset |
-| **Week 2** | Build core system logic and connect to database |
-| **Week 3** | Train AI model and integrate with dashboard |
-| **Week 4** | Final testing, documentation, and presentation |
+## 📊 Power BI Integration  
+Power BI reports load inside Streamlit (or via standalone viewer).
 
 ---
 
-## 💡 Expected Impact
-- **Financial:** Improved profit margins through optimal stock management.  
-- **Operational:** Reduced workload on employees and faster decision-making.  
-- **Societal:** Improved customer experience and product availability.  
+## ⚠ Security  
+The real database, credentials, and sensitive files are **NOT uploaded**.  
+Only schema is provided.
 
 ---
 
-## 📦 Deliverables
-- Fully functional desktop/mobile application  
-- Power BI dashboard for real-time monitoring  
-- Final documentation and presentation slides  
+## 📄 License  
+Private – Graduation Project (University of Jordan)
 
----
 
-## 🧾 License
-This project is part of the **University of Jordan - Computer Engineering Department Graduation Program** and intended for educational purposes.
-
----
-
-## 👥 Contact
-📧 **Emails:**  
-- Riyad Abdulla – [riyadsaed2000@gmail.com](mailto:riyadsaed2000@gmail.com)  
-- Almotasem Billah AlDaajeh – [motesmaldaja@gmail.com](mailto:motesmaldaja@gmail.com)  
-- Mahmoud Rafat Nassar  
-
----
 
 

@@ -1,2 +1,51 @@
-# Ignore Power BI dashboard files
-*.pbix
+# -------------------------------
+# PYTHON
+# -------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Virtual environment
+venv/
+venv310/
+
+# Environment config
+.env
+*.env
+
+# -------------------------------
+# DATABASE (VERY IMPORTANT)
+# Prevent uploading real DB files
+# -------------------------------
+database/*.db
+database/*.sqlite
+database/*.sql
+database/*.json
+database/*.csv
+
+# -------------------------------
+# STREAMLIT / CACHE
+# -------------------------------
+.streamlit/
+.*/cache/
+
+# -------------------------------
+# NODE / ELECTRON
+# -------------------------------
+node_modules/
+electron_app/node_modules/
+electron_app/dist/
+electron_app/out/
+electron_app/build/
+
+# Logs
+*.log
+launcher_log.txt
+
+# -------------------------------
+# OS FILES
+# -------------------------------
+.DS_Store
+Thumbs.db
