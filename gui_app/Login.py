@@ -35,4 +35,5 @@ if st.button("Login"):
         conn.close()
 
         st.success("Login successful!")
-        st.switch_page("Hom_
+       st.switch_page("Home.py")
+
