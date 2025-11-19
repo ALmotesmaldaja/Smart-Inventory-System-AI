@@ -1,6 +1,7 @@
 import streamlit as st
 from utils.auth import verify_user
 from utils.db import get_connection
+import time   # ← تمت الإضافة
 
 st.set_page_config(page_title="Login", page_icon="🔐", layout="centered")
 
@@ -20,6 +21,9 @@ if st.button("Login"):
         st.session_state.username = user["username"]
         st.session_state.role = user["role"]
 
+        # 🕒 تسجيل وقت الدخول (للـ Auto Logout)
+        st.session_state.login_time = time.time()
+
         # 🔥 تسجيل الدخول في سجل login_logs
         conn = get_connection()
         cursor = conn.cursor()
@@ -31,7 +35,4 @@ if st.button("Login"):
         conn.close()
 
         st.success("Login successful!")
-        st.switch_page("Home.py")
-
-    else:
-        st.error("Invalid username or password")
+        st.switch_page("Hom_
