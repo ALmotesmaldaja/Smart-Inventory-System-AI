@@ -4,11 +4,11 @@ import mysql.connector
 
 # ---------------------- CONFIG ----------------------
 DB_USER = "root"
-DB_PASS = "Root@1234"
+DB_PASS = "Root@1234"   # ← حسب كلمة مرورك
 DB_NAME = "smart_inventory"
 DB_HOST = "localhost"
 
-# Products configuration: min/max daily sales range
+# المنتجات
 PRODUCTS = {
     1: {"name": "Milk", "min": 3, "max": 10},
     2: {"name": "Bread", "min": 5, "max": 15},
@@ -18,39 +18,24 @@ PRODUCTS = {
     6: {"name": "Chips", "min": 2, "max": 9},
 }
 
-DAYS = 90  # Number of days to generate data for
+DAYS = 180  # ← 180 يوم
 # ----------------------------------------------------
 
 def create_connection():
-    """Create MySQL database connection."""
-    try:
-        conn = mysql.connector.connect(
-            host=DB_HOST,
-            user=DB_USER,
-            password=DB_PASS,
-            database=DB_NAME
-        )
-        print("✅ Connected to MySQL successfully!")
-        return conn
-    except Exception as e:
-        print(f"❌ Failed to connect to database: {e}")
-        return None
+    return mysql.connector.connect(
+        host=DB_HOST,
+        user=DB_USER,
+        password=DB_PASS,
+        database=DB_NAME
+    )
 
 def generate_data():
-    """Generate synthetic sales data for AI training."""
     conn = create_connection()
-    if conn is None:
-        return
-
     cursor = conn.cursor()
-
-    # OPTIONAL: clean old sales data
-    cursor.execute("DELETE FROM sales")
-    conn.commit()
 
     start_date = datetime.date(2025, 1, 1)
 
-    print("\n🟦 Generating synthetic sales data...\n")
+    print("🟦 Generating synthetic sales data for 180 days...\n")
 
     for product_id, info in PRODUCTS.items():
         print(f"➡ Generating for product: {info['name']}")
@@ -69,8 +54,8 @@ def generate_data():
     conn.commit()
     conn.close()
 
-    print("\n🎉 Successfully generated 90-day sales dataset!")
-    print("📌 You can now run AI prediction again.")
+    print("\n🎉 Successfully generated 180-day sales dataset!")
+    print("📌 You can now run AI prediction and evaluation again.")
 
 if __name__ == "__main__":
     generate_data()
