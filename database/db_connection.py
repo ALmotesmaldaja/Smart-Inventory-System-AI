@@ -1,7 +1,8 @@
+from sqlalchemy import create_engine
+
 def get_sqlalchemy_engine():
-    """Return a SQLAlchemy engine instance for use in AI model evaluation."""
     username = "root"
-    password = "Root@1234"   # ← عدلها فقط إذا غيرت الباسوورد
+    password = "Root@1234"
     database = "smart_inventory"
 
     try:
