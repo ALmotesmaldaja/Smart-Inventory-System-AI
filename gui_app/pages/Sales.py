@@ -15,7 +15,8 @@ if st.session_state.role == "viewer":
     st.stop()
 
 conn = get_connection()
-products = pd.read_sql("SELECT id, name FROM products", conn)
+products = pd.read_sql("SELECT product_id, name FROM products", conn)
+
 
 product = st.selectbox("Select Product:", products["name"])
 qty = st.number_input("Quantity Sold:", min_value=1)
