@@ -4,7 +4,7 @@ import mysql.connector
 
 # ---------------------- CONFIG ----------------------
 DB_USER = "root"
-DB_PASS = "Root@2025"
+DB_PASS = "Root@1234"
 DB_NAME = "smart_inventory"
 DB_HOST = "localhost"
 
