@@ -35,5 +35,7 @@ if st.button("Login"):
         conn.close()
 
         st.success("Login successful!")
-       st.switch_page("Home.py")
+        st.switch_page("Home.py")
 
+    else:
+        st.error("Invalid username or password")
