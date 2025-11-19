@@ -50,5 +50,39 @@ if st.button("Delete User"):
     conn.commit()
     st.warning(f"User '{user_to_delete}' deleted.")
     st.experimental_rerun()
+st.divider()
+st.subheader("✏️ Edit User")
+
+# اختيار مستخدم للتعديل
+edit_user = st.selectbox("Select user to edit", users["username"])
+
+# جلب بيانات المستخدم
+row = users[users["username"] == edit_user].iloc[0]
+current_role = row["role"]
+
+new_role = st.selectbox("New role", ["admin", "manager", "cashier", "viewer"], index=["admin", "manager", "cashier", "viewer"].index(current_role))
+
+new_password = st.text_input("New Password (optional)", type="password")
+
+if st.button("Update User"):
+    cursor = conn.cursor()
+
+    # تحديث الدور
+    cursor.execute(
+        "UPDATE users SET role=%s WHERE username=%s",
+        (new_role, edit_user)
+    )
+
+    # تحديث كلمة المرور (إذا المستخدم كتب واحدة)
+    if new_password.strip() != "":
+        hashed = hashlib.sha256(new_password.encode()).hexdigest()
+        cursor.execute(
+            "UPDATE users SET password_hash=%s WHERE username=%s",
+            (hashed, edit_user)
+        )
+
+    conn.commit()
+    st.success("User updated successfully!")
+    st.experimental_rerun()
 
 conn.close()
